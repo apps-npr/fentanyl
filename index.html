@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fentanyl Calculator</title>
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<h1>Fentanyl IV Drip Calculator</h1>
+
+<div class="card">
+<label>อัตรา drip (mcg/hr)</label>
+<input type="number" id="rate" value="50">
+
+<label>เลือกความเข้มข้น</label>
+<select id="ratio">
+  <option value="5">5:1 (5 mcg/ml)</option>
+  <option value="10">10:1 (10 mcg/ml)</option>
+</select>
+
+<label>จำนวนชั่วโมงที่ใช้ (hr)</label>
+<input type="number" id="hour" value="10">
+
+<label>Renal function</label>
+<select id="renal">
+  <option value="normal">ปกติ / eGFR ≥ 60</option>
+  <option value="ckd">eGFR &lt; 60</option>
+</select>
+
+<label>วิธีเลือก amp</label>
+<div>
+  <label><input type="radio" name="amp" value="SL" checked> S + L</label>
+  <label><input type="radio" name="amp" value="S"> S only</label>
+  <label><input type="radio" name="amp" value="L"> L only</label>
+</div>
+
+<button onclick="calc()">คำนวณ</button>
+</div>
+
+<div id="result" class="card"></div>
+
+<div class="card note">
+<b>Renal Adjustment Note</b><br>
+Fentanyl ไม่มี active metabolite ที่สะสมในไต<br>
+โดยทั่วไปไม่จำเป็นต้องปรับขนาดยาในผู้ป่วยไตเสื่อม<br>
+แต่ควรเริ่มขนาดต่ำและติดตาม sedation / respiratory status อย่างใกล้ชิด
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
